@@ -58,7 +58,7 @@ class SampleActivity : AppCompatActivity() {
                             }
                             stack(Tab.TAB_1.id) {
                                 screen(SampleScreen(Counter.increment()))
-                                screen(SampleScreen(Counter.increment()))
+                                screen(SampleScreen(-111))
                             }
                             stack(Tab.TAB_2.id) {
                                 screen(SampleScreen(Counter.increment()))

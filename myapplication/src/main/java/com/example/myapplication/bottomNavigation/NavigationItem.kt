@@ -1,0 +1,36 @@
+package com.example.myapplication.bottomNavigation
+
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.outlined.Email
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.ui.graphics.vector.ImageVector
+
+enum class BottomNavigationItem(
+    val id: Int,
+    val title: String,
+    val unselectedIcon: ImageVector,
+    val selectedIcon: ImageVector
+) {
+    HOME(
+        id = 0,
+        title = "Home",
+        selectedIcon = Icons.Filled.Home,
+        unselectedIcon = Icons.Outlined.Home,
+    ),
+    CHAT(
+        id = 1,
+        title = "Chat",
+        selectedIcon = Icons.Filled.Email,
+        unselectedIcon = Icons.Outlined.Email,
+    ),
+    SETTINGS(
+        id = 2,
+        title = "Settings",
+        selectedIcon = Icons.Filled.Settings,
+        unselectedIcon = Icons.Outlined.Settings,
+    ),
+}
