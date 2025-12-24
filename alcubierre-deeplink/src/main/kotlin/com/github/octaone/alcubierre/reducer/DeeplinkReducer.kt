@@ -34,9 +34,11 @@ public class DeeplinkReducer(
     private val onResolveFailed: (Uri) -> Unit
 ) : LinkedNavReducer<AnyRootNavState>() {
 
-    override fun reduce(state: AnyRootNavState, action: AnyNavAction): AnyRootNavState =
-        when (action) {
+    override fun reduce(state: AnyRootNavState, action: AnyNavAction): AnyRootNavState {
+        println("XXX action = $action")
+        return when (action) {
             is DeeplinkForward -> {
+                println("XXX DeeplinkForward ${action.deeplink}")
                 val resolvedAction = resolver.resolve(action.deeplink)
                     .map { resolved ->
                         when (resolved) {
@@ -55,8 +57,10 @@ public class DeeplinkReducer(
                     state
                 }
             }
+
             else -> {
                 next.reduce(state, action)
             }
         }
+    }
 }

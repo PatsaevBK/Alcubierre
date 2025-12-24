@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.compose.compiler)
     id(libs.plugins.kotlin.parcelize.get().pluginId)
     id(libs.plugins.ksp.get().pluginId)
+    id(libs.plugins.colonist.get().pluginId)
 }
 
 android {
@@ -39,6 +40,10 @@ android {
     buildFeatures {
         compose = true
     }
+}
+
+ksp {
+    arg("alcubierre.registryBaseName", "rpm")
 }
 
 dependencies {

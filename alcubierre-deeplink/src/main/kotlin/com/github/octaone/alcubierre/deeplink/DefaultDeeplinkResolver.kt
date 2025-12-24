@@ -16,7 +16,7 @@ public fun DefaultDeeplinkResolver(registries: List<DeeplinkRegistry>): Deeplink
     val patterns = registries
         .flatMap { it.screenConverters.keys }
         .map(DeeplinkUri::parse)
-        .sortedByPlaceholders()
+        .sortedByPlaceholders().also { println("XXX $it") }
 
     val matcher = DeeplinkMatcher(patterns)
     val converters = HashMap<String, ScreenConverter>()

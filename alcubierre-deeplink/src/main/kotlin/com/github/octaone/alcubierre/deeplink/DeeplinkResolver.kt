@@ -21,6 +21,7 @@ public class DeeplinkResolver(
      */
     public fun resolve(deeplink: Uri): Result<Any> = runCatching {
         val uri = DeeplinkUri.parse(deeplink)
+        println("XXX resolve deeplink = $deeplink")
         val (pattern, placeholders) = requireNotNull(matcher.match(uri)) { "Screen not found for: $uri" }
         val converter = requireNotNull(converters[pattern]) { "Converter not found for: $pattern" }
         converter.convert(placeholders).withDeeplinkExtra(deeplink)
